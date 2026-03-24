@@ -1,0 +1,1712 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Filipe Carvalho Advocacia</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --cream:     #F7F4EF;
+  --cream-2:   #EDE9E1;
+  --white:     #FFFFFF;
+  --navy:      #1B2A4A;
+  --navy-2:    #243558;
+  --navy-light:#2E4070;
+  --gold:      #9B7D3F;
+  --gold-2:    #B5943F;
+  --gold-pale: #F0E9D8;
+  --text:      #1B2330;
+  --text-2:    #4A5568;
+  --text-3:    #8A95A3;
+  --border:    #DDD8CE;
+  --border-2:  #C8C2B6;
+  --shadow:    0 4px 32px rgba(27,42,74,0.08);
+  --shadow-lg: 0 12px 56px rgba(27,42,74,0.13);
+  --pad-x: max(32px, calc((100vw - 1280px) / 2));
+}
+
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--cream);
+  color: var(--text);
+  font-size: 16px;
+  line-height: 1.65;
+}
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button { cursor: pointer; font-family: inherit; }
+
+/* ══════════════════════════════
+   PHOTO PLACEHOLDER UTILITY
+══════════════════════════════ */
+.photo-ph {
+  background: var(--cream-2);
+  display: flex; align-items: center; justify-content: center;
+  flex-direction: column; gap: 10px;
+  color: var(--text-3); font-size: 13px;
+  letter-spacing: 0.06em; position: relative; overflow: hidden;
+}
+.photo-ph::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: repeating-linear-gradient(
+    45deg,
+    transparent,
+    transparent 20px,
+    rgba(155,125,63,0.04) 20px,
+    rgba(155,125,63,0.04) 21px
+  );
+}
+.photo-ph svg { opacity: 0.3; position: relative; z-index: 1; }
+.photo-ph span { position: relative; z-index: 1; }
+
+/* ══════════════════════════════
+   TOP BAR
+══════════════════════════════ */
+.topbar {
+  background: var(--navy);
+  padding: 9px var(--pad-x);
+  display: flex; align-items: center; justify-content: space-between;
+}
+.topbar-contact { display: flex; gap: 32px; }
+.topbar-contact a {
+  font-size: 12px; font-weight: 400; color: rgba(255,255,255,0.65);
+  display: flex; align-items: center; gap: 6px; transition: color 0.2s;
+}
+.topbar-contact a:hover { color: var(--gold-2); }
+.topbar-oab { font-size: 11px; color: rgba(255,255,255,0.4); letter-spacing: 0.08em; }
+
+/* ══════════════════════════════
+   NAV
+══════════════════════════════ */
+nav {
+  background: var(--white);
+  box-shadow: 0 2px 20px rgba(27,42,74,0.07);
+  position: sticky; top: 0; z-index: 200;
+  padding: 0 var(--pad-x);
+  display: flex; align-items: center; justify-content: space-between;
+}
+.nav-logo {
+  display: flex; align-items: center; gap: 14px;
+  padding: 18px 0;
+}
+.nav-logo-icon {
+  width: 42px; height: 42px;
+  background: var(--navy);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.nav-logo-text { line-height: 1.2; }
+.nav-logo-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 17px; font-weight: 600; color: var(--navy);
+  letter-spacing: 0.01em;
+}
+.nav-logo-sub { font-size: 10px; color: var(--gold); letter-spacing: 0.18em; text-transform: uppercase; font-weight: 500; }
+
+.nav-menu { display: flex; align-items: center; }
+.nav-menu li { list-style: none; position: relative; }
+.nav-menu > li > a {
+  display: block; padding: 24px 18px;
+  font-size: 13px; font-weight: 500; letter-spacing: 0.04em;
+  color: var(--text-2); transition: color 0.2s;
+  white-space: nowrap;
+}
+.nav-menu > li > a:hover,
+.nav-menu > li.active > a { color: var(--navy); }
+.nav-menu > li.active > a::after {
+  content: ''; display: block; position: absolute;
+  bottom: 0; left: 18px; right: 18px; height: 3px;
+  background: var(--gold);
+}
+
+/* Dropdown */
+.nav-menu li:hover .dropdown,
+.nav-menu li.open .dropdown { opacity: 1; pointer-events: auto; transform: translateY(0); }
+.dropdown {
+  position: absolute; top: 100%; left: 0;
+  background: var(--white); min-width: 220px;
+  box-shadow: var(--shadow-lg);
+  border-top: 3px solid var(--gold);
+  opacity: 0; pointer-events: none;
+  transform: translateY(8px); transition: all 0.22s;
+  z-index: 300;
+}
+.dropdown li a {
+  display: block; padding: 12px 20px;
+  font-size: 13px; color: var(--text-2);
+  border-bottom: 1px solid var(--cream);
+  transition: all 0.18s;
+}
+.dropdown li a:hover { background: var(--cream); color: var(--navy); padding-left: 26px; }
+
+.nav-cta {
+  margin-left: 16px; padding: 10px 24px;
+  background: var(--gold); color: var(--white);
+  font-size: 12px; font-weight: 500; letter-spacing: 0.1em;
+  text-transform: uppercase; border: none;
+  transition: background 0.2s; white-space: nowrap;
+}
+.nav-cta:hover { background: var(--gold-2); }
+
+/* ══════════════════════════════
+   PAGE ROUTER
+══════════════════════════════ */
+.page { display: none; }
+.page.active { display: block; }
+
+/* ══════════════════════════════
+   HERO — HOME
+══════════════════════════════ */
+/* Hero outer bg for wide screens */
+.hero-outer {
+  background: var(--navy);
+}
+.hero {
+  display: grid; grid-template-columns: 1fr 1fr;
+  min-height: 460px; max-width: 1280px; margin: 0 auto;
+}
+.hero-left {
+  background: var(--navy);
+  padding: 60px 48px 60px 64px;
+  display: flex; flex-direction: column; justify-content: center;
+  position: relative; overflow: hidden;
+}
+.hero-left::before {
+  content: '';
+  position: absolute; top: -60px; right: -60px;
+  width: 280px; height: 280px;
+  border: 1px solid rgba(155,125,63,0.2);
+  border-radius: 50%;
+}
+.hero-left::after {
+  content: '';
+  position: absolute; bottom: -80px; left: -80px;
+  width: 360px; height: 360px;
+  border: 1px solid rgba(155,125,63,0.1);
+  border-radius: 50%;
+}
+.hero-eyebrow {
+  font-size: 11px; font-weight: 500; letter-spacing: 0.24em;
+  text-transform: uppercase; color: var(--gold-2);
+  margin-bottom: 16px; display: flex; align-items: center; gap: 12px;
+}
+.hero-eyebrow::before { content: ''; width: 32px; height: 1px; background: var(--gold-2); }
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(32px, 4vw, 48px);
+  font-weight: 500; color: var(--white);
+  line-height: 1.12; letter-spacing: -0.01em;
+  margin-bottom: 16px;
+}
+.hero h1 em { font-style: italic; color: var(--gold-2); }
+.hero-desc {
+  font-size: 15px; font-weight: 300; line-height: 1.75;
+  color: rgba(255,255,255,0.65); max-width: 440px; margin-bottom: 28px;
+}
+.hero-btns { display: flex; gap: 16px; flex-wrap: wrap; }
+.btn-navy {
+  display: inline-block; padding: 13px 32px;
+  background: var(--gold); color: var(--white);
+  font-size: 12px; font-weight: 500; letter-spacing: 0.1em;
+  text-transform: uppercase; transition: background 0.2s;
+}
+.btn-navy:hover { background: var(--gold-2); }
+.btn-outline-white {
+  display: inline-block; padding: 13px 32px;
+  border: 1px solid rgba(255,255,255,0.3); color: rgba(255,255,255,0.8);
+  font-size: 12px; font-weight: 400; letter-spacing: 0.08em;
+  text-transform: uppercase; transition: all 0.2s;
+}
+.btn-outline-white:hover { border-color: var(--gold-2); color: var(--gold-2); }
+
+.hero-right {
+  position: relative;
+}
+.hero-photo {
+  width: 100%; height: 100%; min-height: 400px;
+}
+.hero-badge {
+  position: absolute; bottom: 32px; left: -32px;
+  background: var(--white); padding: 20px 24px;
+  box-shadow: var(--shadow-lg);
+  display: flex; align-items: center; gap: 16px;
+  z-index: 2;
+}
+.hero-badge-icon {
+  width: 44px; height: 44px; background: var(--gold-pale);
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  color: var(--gold);
+}
+.hero-badge-num {
+  font-family: 'Playfair Display', serif; font-size: 28px;
+  font-weight: 600; color: var(--navy); line-height: 1;
+}
+.hero-badge-label { font-size: 11px; color: var(--text-3); letter-spacing: 0.06em; }
+
+/* ══════════════════════════════
+   STATS BAR
+══════════════════════════════ */
+.stats-bar {
+  background: var(--white);
+  padding: 0 var(--pad-x);
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  border-bottom: 1px solid var(--border);
+}
+.stat-item {
+  padding: 20px 0; text-align: center;
+  border-right: 1px solid var(--border);
+}
+.stat-item:last-child { border-right: none; }
+.stat-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 30px; font-weight: 500; color: var(--navy); line-height: 1;
+}
+.stat-num sup { font-size: 15px; color: var(--gold); }
+.stat-label { font-size: 12px; color: var(--text-3); letter-spacing: 0.08em; margin-top: 6px; }
+
+/* ══════════════════════════════
+   SECTION UTILITIES
+══════════════════════════════ */
+.section { padding: 64px var(--pad-x); }
+.section-sm { padding: 48px var(--pad-x); }
+.section-cream { background: var(--cream); }
+.section-white { background: var(--white); }
+.section-navy { background: var(--navy); }
+.section-cream2 { background: var(--cream-2); }
+
+.section-tag {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-size: 10px; font-weight: 500; letter-spacing: 0.26em;
+  text-transform: uppercase; color: var(--gold);
+  margin-bottom: 14px;
+}
+.section-tag::before { content: ''; width: 24px; height: 1px; background: var(--gold); }
+
+h2.heading {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(30px, 4vw, 46px); font-weight: 500;
+  line-height: 1.15; letter-spacing: -0.01em; color: var(--navy);
+}
+h2.heading em { font-style: italic; color: var(--gold); }
+h2.heading-white { color: var(--white); }
+
+.section-lead {
+  font-size: 17px; font-weight: 300; color: var(--text-2); line-height: 1.8;
+}
+
+.btn-gold {
+  display: inline-block; padding: 13px 32px;
+  background: var(--gold); color: var(--white);
+  font-size: 12px; font-weight: 500; letter-spacing: 0.1em;
+  text-transform: uppercase; transition: background 0.2s; border: none;
+}
+.btn-gold:hover { background: var(--gold-2); }
+.btn-outline-navy {
+  display: inline-block; padding: 13px 32px;
+  border: 1.5px solid var(--navy); color: var(--navy);
+  font-size: 12px; font-weight: 500; letter-spacing: 0.08em;
+  text-transform: uppercase; transition: all 0.2s;
+}
+.btn-outline-navy:hover { background: var(--navy); color: var(--white); }
+
+/* ══════════════════════════════
+   AREAS — HOME PREVIEW
+══════════════════════════════ */
+.areas-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px;
+  margin-top: 32px;
+}
+.area-card {
+  background: var(--white); padding: 32px 28px;
+  position: relative; overflow: hidden;
+  transition: box-shadow 0.3s, transform 0.3s;
+  cursor: pointer;
+}
+.area-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-4px); z-index: 2; }
+.area-card-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 56px; font-weight: 500; color: var(--cream-2);
+  line-height: 1; margin-bottom: -8px; letter-spacing: -0.02em;
+}
+.area-card-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 21px; font-weight: 500; color: var(--navy);
+  margin-bottom: 14px; line-height: 1.2;
+}
+.area-card-text { font-size: 14px; color: var(--text-2); line-height: 1.75; margin-bottom: 24px; }
+.area-card-link {
+  font-size: 11px; font-weight: 500; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--gold);
+  display: flex; align-items: center; gap: 6px;
+  transition: gap 0.2s;
+}
+.area-card:hover .area-card-link { gap: 10px; }
+.area-card-bar {
+  position: absolute; bottom: 0; left: 0; right: 0; height: 3px;
+  background: var(--gold); transform: scaleX(0); transform-origin: left;
+  transition: transform 0.35s;
+}
+.area-card:hover .area-card-bar { transform: scaleX(1); }
+
+/* ══════════════════════════════
+   SOBRE — HOME STRIP
+══════════════════════════════ */
+.sobre-strip-outer { background: var(--cream-2); }
+.sobre-strip {
+  display: grid; grid-template-columns: 1fr 1fr;
+  min-height: 420px; max-width: 1280px; margin: 0 auto;
+}
+.sobre-strip-img { min-height: 320px; max-height: 360px; }
+.sobre-strip-content {
+  background: var(--navy);
+  padding: 56px 64px 56px 48px;
+  display: flex; flex-direction: column; justify-content: center;
+}
+.sobre-strip-content .section-tag { color: var(--gold-2); }
+.sobre-strip-content .section-tag::before { background: var(--gold-2); }
+.sobre-strip-content h2 { color: var(--white); margin: 0 0 24px; }
+.sobre-strip-content p { font-size: 15px; color: rgba(255,255,255,0.65); line-height: 1.85; margin-bottom: 16px; }
+.sobre-list { list-style: none; margin: 20px 0 28px; display: flex; flex-direction: column; gap: 12px; }
+.sobre-list li {
+  display: flex; align-items: center; gap: 12px;
+  font-size: 14px; color: rgba(255,255,255,0.75);
+}
+.sobre-list li::before {
+  content: ''; width: 18px; height: 1px;
+  background: var(--gold-2); flex-shrink: 0;
+}
+
+/* ══════════════════════════════
+   TEAM CAROUSEL
+══════════════════════════════ */
+.team-section { background: var(--white); }
+.carousel-wrap { position: relative; margin-top: 32px; }
+.carousel-track-outer { overflow: hidden; }
+.carousel-track {
+  display: flex; gap: 24px;
+  transition: transform 0.5s cubic-bezier(0.4,0,0.2,1);
+}
+.team-card {
+  flex: 0 0 calc(25% - 18px);
+  background: var(--cream);
+  overflow: hidden;
+}
+.team-card-photo { width: 100%; aspect-ratio: 4/3; }
+.team-card-body { padding: 24px 22px; }
+.team-card-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 18px; font-weight: 500; color: var(--navy); margin-bottom: 4px;
+}
+.team-card-role { font-size: 12px; color: var(--gold); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 12px; }
+.team-card-oab { font-size: 12px; color: var(--text-3); }
+.team-card-bio { font-size: 13px; color: var(--text-2); line-height: 1.7; margin-top: 10px; }
+
+.carousel-controls {
+  display: flex; align-items: center; gap: 12px; margin-top: 32px;
+}
+.carousel-btn {
+  width: 44px; height: 44px; border: 1.5px solid var(--border-2);
+  background: var(--white); display: flex; align-items: center; justify-content: center;
+  transition: all 0.2s; color: var(--navy); font-size: 18px;
+}
+.carousel-btn:hover { background: var(--navy); color: var(--white); border-color: var(--navy); }
+.carousel-dots { display: flex; gap: 8px; }
+.carousel-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--border-2); border: none; transition: all 0.2s;
+}
+.carousel-dot.active { background: var(--gold); width: 24px; border-radius: 4px; }
+
+/* ══════════════════════════════
+   DEPOIMENTOS
+══════════════════════════════ */
+.dep-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+  margin-top: 32px;
+}
+.dep-card {
+  background: var(--white); padding: 28px 28px;
+  border-top: 3px solid var(--gold);
+  position: relative;
+}
+.dep-stars { color: var(--gold); font-size: 13px; margin-bottom: 12px; letter-spacing: 2px; }
+.dep-quote {
+  font-family: 'Playfair Display', serif; font-style: italic;
+  font-size: 15px; line-height: 1.65; color: var(--text);
+  margin-bottom: 20px;
+}
+.dep-author { display: flex; align-items: center; gap: 12px; border-top: 1px solid var(--border); padding-top: 14px; }
+.dep-avatar {
+  width: 40px; height: 40px; border-radius: 50%;
+  background: var(--navy); display: flex; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 500; color: var(--white); flex-shrink: 0;
+}
+.dep-name { font-size: 14px; font-weight: 500; color: var(--navy); }
+.dep-area { font-size: 12px; color: var(--text-3); }
+
+/* ══════════════════════════════
+   CTA STRIP
+══════════════════════════════ */
+.cta-strip {
+  background: var(--navy); padding: 48px var(--pad-x);
+  display: grid; grid-template-columns: 1fr auto;
+  align-items: center; gap: 64px;
+}
+.cta-strip h2 { color: var(--white); margin-bottom: 12px; }
+.cta-strip p { color: rgba(255,255,255,0.6); font-size: 16px; }
+.cta-strip-btns { display: flex; gap: 16px; flex-shrink: 0; }
+
+/* ══════════════════════════════
+   NEWS GRID
+══════════════════════════════ */
+.news-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px;
+  margin-top: 32px;
+}
+.news-card { background: var(--white); overflow: hidden; }
+.news-card-img { width: 100%; aspect-ratio: 16/7; }
+.news-card-body { padding: 28px 28px 32px; }
+.news-tag {
+  display: inline-block; font-size: 10px; font-weight: 500;
+  letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 12px;
+}
+.news-card-title {
+  font-family: 'Playfair Display', serif; font-size: 19px;
+  font-weight: 500; color: var(--navy); line-height: 1.3;
+  margin-bottom: 12px;
+}
+.news-card-date { font-size: 12px; color: var(--text-3); margin-bottom: 14px; }
+.news-card-text { font-size: 14px; color: var(--text-2); line-height: 1.7; }
+
+/* ══════════════════════════════
+   PAGE HERO (inner pages)
+══════════════════════════════ */
+.page-hero {
+  background: var(--navy);
+  padding: 40px var(--pad-x) 40px;
+  position: relative; overflow: hidden;
+}
+.page-hero::after {
+  content: '';
+  position: absolute; right: -100px; top: -100px;
+  width: 400px; height: 400px;
+  border: 1px solid rgba(155,125,63,0.15); border-radius: 50%;
+}
+.page-hero-breadcrumb {
+  font-size: 12px; color: rgba(255,255,255,0.45);
+  margin-bottom: 16px; letter-spacing: 0.04em;
+}
+.page-hero-breadcrumb span { color: var(--gold-2); }
+.page-hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(32px, 4vw, 52px); font-weight: 500; color: var(--white);
+  line-height: 1.15; letter-spacing: -0.01em;
+  position: relative; z-index: 1;
+}
+.page-hero h1 em { font-style: italic; color: var(--gold-2); }
+.page-hero-sub { font-size: 16px; color: rgba(255,255,255,0.6); margin-top: 14px; max-width: 560px; position: relative; z-index: 1; }
+
+/* ══════════════════════════════
+   AREAS PAGE
+══════════════════════════════ */
+.areas-page-list { display: flex; flex-direction: column; gap: 2px; margin-top: 0; }
+.area-list-item {
+  background: var(--white); display: grid;
+  grid-template-columns: 80px 1fr auto;
+  align-items: center; gap: 0;
+  overflow: hidden; transition: box-shadow 0.25s;
+}
+.area-list-item:hover { box-shadow: var(--shadow); z-index: 2; position: relative; }
+.area-list-num {
+  background: var(--cream-2); height: 100%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Playfair Display', serif; font-size: 22px;
+  font-weight: 500; color: var(--text-3); min-height: 100px;
+}
+.area-list-body { padding: 32px 40px; }
+.area-list-title {
+  font-family: 'Playfair Display', serif; font-size: 22px;
+  font-weight: 500; color: var(--navy); margin-bottom: 8px;
+}
+.area-list-text { font-size: 14px; color: var(--text-2); line-height: 1.7; max-width: 680px; }
+.area-list-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+.area-tag {
+  font-size: 11px; padding: 4px 12px; background: var(--cream);
+  color: var(--text-2); border-radius: 2px; letter-spacing: 0.04em;
+}
+.area-list-icon {
+  width: 100px; display: flex; align-items: center; justify-content: center;
+  color: var(--gold); opacity: 0.35; padding: 24px;
+}
+
+/* ══════════════════════════════
+   SOBRE PAGE
+══════════════════════════════ */
+.sobre-layout {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start;
+}
+.sobre-main-photo { width: 100%; aspect-ratio: 4/3; max-height: 380px; margin-bottom: 16px; }
+.sobre-photos-row {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+}
+.sobre-photo-sm { width: 100%; aspect-ratio: 4/3; }
+
+.sobre-content .section-tag { margin-top: 4px; }
+.sobre-content h2 { margin-bottom: 16px; }
+.sobre-content p {
+  font-size: 15px; color: var(--text-2); line-height: 1.8; margin-bottom: 12px;
+}
+.sobre-highlight {
+  background: var(--cream); border-left: 3px solid var(--gold);
+  padding: 16px 20px; margin: 20px 0;
+}
+.sobre-highlight p {
+  font-family: 'Playfair Display', serif; font-style: italic;
+  font-size: 18px; color: var(--navy); line-height: 1.6; margin: 0;
+}
+.sobre-values {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 20px;
+}
+.value-card {
+  background: var(--white); padding: 20px;
+  border-top: 2px solid var(--gold-pale);
+}
+.value-icon { font-size: 20px; margin-bottom: 10px; }
+.value-title { font-size: 14px; font-weight: 500; color: var(--navy); margin-bottom: 6px; }
+.value-text { font-size: 13px; color: var(--text-2); line-height: 1.6; }
+
+/* OAB / Certifications strip */
+.cert-strip {
+  background: var(--cream-2); padding: 28px var(--pad-x);
+  display: flex; align-items: center; gap: 64px;
+}
+.cert-item { display: flex; align-items: center; gap: 16px; }
+.cert-icon {
+  width: 48px; height: 48px; background: var(--white);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; color: var(--navy);
+}
+.cert-title { font-size: 13px; font-weight: 500; color: var(--navy); }
+.cert-sub { font-size: 12px; color: var(--text-3); }
+
+/* ══════════════════════════════
+   CONTATO PAGE
+══════════════════════════════ */
+.contato-layout {
+  display: grid; grid-template-columns: 1fr 1.5fr; gap: 56px; align-items: start;
+}
+.contato-info h3 {
+  font-family: 'Playfair Display', serif; font-size: 22px;
+  color: var(--navy); margin-bottom: 20px;
+}
+.contato-info p { font-size: 15px; color: var(--text-2); line-height: 1.8; margin-bottom: 20px; }
+.contact-list { list-style: none; display: flex; flex-direction: column; gap: 20px; }
+.contact-list li { display: flex; gap: 16px; align-items: flex-start; }
+.contact-icon {
+  width: 40px; height: 40px; background: var(--gold-pale);
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: var(--gold);
+}
+.contact-label { font-size: 11px; color: var(--text-3); letter-spacing: 0.1em; text-transform: uppercase; }
+.contact-value { font-size: 15px; color: var(--navy); font-weight: 400; }
+.contact-map {
+  margin-top: 20px; width: 100%; aspect-ratio: 16/7;
+  background: var(--cream-2); border: 1px solid var(--border);
+}
+
+.form-card { background: var(--white); padding: 36px; box-shadow: var(--shadow); }
+.form-card h3 {
+  font-family: 'Playfair Display', serif; font-size: 26px;
+  color: var(--navy); margin-bottom: 8px;
+}
+.form-card .sub { font-size: 14px; color: var(--text-3); margin-bottom: 36px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.form-group { margin-bottom: 20px; }
+.form-group label {
+  display: block; font-size: 11px; font-weight: 500;
+  letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-3); margin-bottom: 8px;
+}
+.form-group input, .form-group select, .form-group textarea {
+  width: 100%; background: var(--cream); border: 1px solid var(--border);
+  color: var(--text); font-family: 'DM Sans', sans-serif;
+  font-size: 15px; padding: 12px 16px; outline: none; transition: border-color 0.2s;
+  appearance: none; border-radius: 0;
+}
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+  border-color: var(--gold); background: var(--white);
+}
+.form-group textarea { min-height: 120px; resize: vertical; }
+.form-submit {
+  width: 100%; padding: 15px; background: var(--navy); color: var(--white);
+  font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 500;
+  letter-spacing: 0.14em; text-transform: uppercase; border: none;
+  margin-top: 8px; transition: background 0.2s;
+}
+.form-submit:hover { background: var(--gold); }
+
+/* ══════════════════════════════
+   EQUIPE PAGE
+══════════════════════════════ */
+.equipe-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+  margin-top: 16px;
+}
+.equipe-card { background: var(--white); overflow: hidden; }
+.equipe-card-photo { width: 100%; aspect-ratio: 4/3; }
+.equipe-card-body { padding: 20px 20px 24px; }
+.equipe-card-name {
+  font-family: 'Playfair Display', serif; font-size: 20px;
+  font-weight: 500; color: var(--navy); margin-bottom: 4px;
+}
+.equipe-card-role { font-size: 12px; color: var(--gold); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 16px; }
+.equipe-card-bio { font-size: 14px; color: var(--text-2); line-height: 1.75; }
+.equipe-card-specs {
+  margin-top: 16px; padding-top: 16px;
+  border-top: 1px solid var(--border);
+  display: flex; flex-direction: column; gap: 8px;
+}
+.equipe-spec { font-size: 12px; color: var(--text-3); display: flex; gap: 8px; }
+.equipe-spec strong { color: var(--navy); font-weight: 500; }
+
+/* ══════════════════════════════
+   ARTIGOS PAGE
+══════════════════════════════ */
+.artigos-featured {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 2px; margin-bottom: 2px;
+}
+.artigo-featured-card { background: var(--white); overflow: hidden; }
+.artigo-featured-card:first-child .artigo-f-img { aspect-ratio: 16/7; }
+.artigo-f-img { width: 100%; aspect-ratio: 16/9; }
+.artigo-f-body { padding: 24px; }
+.artigo-f-tag { font-size: 10px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin-bottom: 12px; }
+.artigo-f-title {
+  font-family: 'Playfair Display', serif; font-size: 24px;
+  font-weight: 500; color: var(--navy); line-height: 1.25; margin-bottom: 12px;
+}
+.artigo-f-date { font-size: 12px; color: var(--text-3); margin-bottom: 14px; }
+.artigo-f-text { font-size: 14px; color: var(--text-2); line-height: 1.75; }
+
+.artigos-list-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px;
+}
+.artigo-list-card { background: var(--white); display: flex; flex-direction: column; }
+.artigo-list-img { width: 100%; aspect-ratio: 16/7; }
+.artigo-list-body { padding: 24px; flex: 1; }
+.artigo-list-tag { font-size: 10px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); margin-bottom: 10px; }
+.artigo-list-title {
+  font-family: 'Playfair Display', serif; font-size: 17px;
+  font-weight: 500; color: var(--navy); line-height: 1.3; margin-bottom: 8px;
+}
+.artigo-list-date { font-size: 11px; color: var(--text-3); margin-bottom: 12px; }
+.artigo-list-text { font-size: 13px; color: var(--text-2); line-height: 1.7; }
+
+/* ══════════════════════════════
+   FOOTER
+══════════════════════════════ */
+footer {
+  background: var(--navy);
+}
+.footer-main {
+  display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 48px; padding: 48px var(--pad-x) 40px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.footer-brand-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px; font-weight: 500; color: var(--white);
+  margin-bottom: 16px;
+}
+.footer-brand-logo span { color: var(--gold-2); }
+.footer-desc { font-size: 14px; color: rgba(255,255,255,0.45); line-height: 1.8; margin-bottom: 24px; }
+.footer-social { display: flex; gap: 10px; }
+.social-btn {
+  width: 36px; height: 36px; border: 1px solid rgba(255,255,255,0.15);
+  display: flex; align-items: center; justify-content: center;
+  color: rgba(255,255,255,0.5); font-size: 13px; transition: all 0.2s;
+}
+.social-btn:hover { border-color: var(--gold-2); color: var(--gold-2); }
+.footer-col h4 {
+  font-size: 11px; font-weight: 500; letter-spacing: 0.2em;
+  text-transform: uppercase; color: var(--gold-2); margin-bottom: 20px;
+}
+.footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.footer-col ul li a { font-size: 13px; color: rgba(255,255,255,0.5); transition: color 0.2s; }
+.footer-col ul li a:hover { color: var(--white); }
+.footer-bottom {
+  padding: 20px var(--pad-x);
+  display: flex; justify-content: space-between; align-items: center;
+}
+.footer-copy { font-size: 12px; color: rgba(255,255,255,0.3); }
+.footer-oab-badge {
+  display: flex; align-items: center; gap: 10px;
+  font-size: 11px; color: rgba(255,255,255,0.35); letter-spacing: 0.06em;
+}
+
+/* ══════════════════════════════
+   ANIMATIONS
+══════════════════════════════ */
+.fade-up { opacity: 0; transform: translateY(28px); transition: opacity 0.6s ease, transform 0.6s ease; }
+.fade-up.visible { opacity: 1; transform: none; }
+.fade-up-d1 { transition-delay: 0.1s; }
+.fade-up-d2 { transition-delay: 0.2s; }
+.fade-up-d3 { transition-delay: 0.3s; }
+.fade-up-d4 { transition-delay: 0.4s; }
+
+/* ══════════════════════════════
+   RESPONSIVE
+══════════════════════════════ */
+@media (max-width: 1024px) {
+  :root { --pad-x: 32px; }
+  .hero, .sobre-strip { grid-template-columns: 1fr; }
+  .hero-left { padding: 48px 32px; }
+  .hero-right { display: none; }
+  .sobre-strip-img { min-height: 220px; max-height: 260px; }
+  .sobre-strip-content { padding: 40px 32px; }
+  .stats-bar { grid-template-columns: repeat(2, 1fr); }
+  .areas-grid, .dep-grid, .news-grid { grid-template-columns: 1fr 1fr; }
+  .dif-grid, .equipe-grid { grid-template-columns: 1fr 1fr; }
+  .sobre-layout, .contato-layout { grid-template-columns: 1fr; }
+  .footer-main { grid-template-columns: 1fr 1fr; }
+  .cert-strip { flex-wrap: wrap; gap: 24px; }
+}
+@media (max-width: 640px) {
+  :root { --pad-x: 20px; }
+  .areas-grid, .dep-grid, .news-grid,
+  .artigos-featured, .artigos-list-grid,
+  .dif-grid, .equipe-grid { grid-template-columns: 1fr; }
+  .stats-bar { grid-template-columns: 1fr 1fr; }
+  .footer-main { grid-template-columns: 1fr; }
+  .cta-strip { grid-template-columns: 1fr; }
+  .team-card { flex: 0 0 calc(100% - 0px); }
+  .topbar-contact a:nth-child(2),
+  .topbar-contact a:nth-child(3) { display: none; }
+  .form-row { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="topbar-contact">
+    <a href="tel:+551199999999">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2A19.79 19.79 0 0112.19 19a19.5 19.5 0 01-6-6A19.79 19.79 0 013.06 6.19 2 2 0 015.04 4h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L9.24 11.6A16 16 0 0015.5 17.86l1-1a2 2 0 012.11-.45c.9.34 1.84.58 2.81.7A2 2 0 0122 16.92z"/></svg>
+      (11) 9XXXX-XXXX
+    </a>
+    <a href="/cdn-cgi/l/email-protection#7f1c10110b1e0b103f1e1b09101c1e1c161e191613160f1a1c1e0d091e131710511c1012511d0d">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      <span class="__cf_email__" data-cfemail="f794989983968398b7969381989496949e96919e9b9e879294968581969b9f98d994989ad99585">[email&#160;protected]</span>
+    </a>
+    <a href="#">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      São Paulo — SP
+    </a>
+  </div>
+  <div class="topbar-oab">OAB/SP XXXXXX</div>
+</div>
+
+<!-- NAV -->
+<nav id="main-nav">
+  <a href="#" class="nav-logo" data-page="home">
+    <div class="nav-logo-icon">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5">
+        <path d="M12 3v18M3 12h18M3 6l9-3 9 3M3 18l9 3 9-3"/>
+      </svg>
+    </div>
+    <div class="nav-logo-text">
+      <div class="nav-logo-name">Filipe Carvalho</div>
+      <div class="nav-logo-sub">Advocacia</div>
+    </div>
+  </a>
+  <ul class="nav-menu" id="nav-menu">
+    <li class="active"><a href="#" data-page="home">Início</a></li>
+    <li>
+      <a href="#" data-page="sobre">O Escritório ▾</a>
+      <ul class="dropdown">
+        <li><a href="#" data-page="sobre">Quem Somos</a></li>
+        <li><a href="#" data-page="equipe">Nossa Equipe</a></li>
+      </ul>
+    </li>
+    <li><a href="#" data-page="areas">Áreas de Atuação</a></li>
+    <li><a href="#" data-page="artigos">Artigos & Publicações</a></li>
+    <li><a href="#" data-page="contato">Contato</a></li>
+    <li><button class="nav-cta" data-page="contato">Consulta</button></li>
+  </ul>
+</nav>
+
+<!-- ══════════════════════════════
+     PAGE: HOME
+══════════════════════════════ -->
+<div class="page active" id="page-home">
+
+  <!-- HERO -->
+  <div class="hero-outer">
+  <div class="hero">
+    <div class="hero-left">
+      <div class="hero-eyebrow">Advocacia Especializada</div>
+      <h1>Defendemos seus <em>direitos</em> com estratégia e dedicação</h1>
+      <p class="hero-desc">Assessoria jurídica personalizada, com soluções eficazes e relação de total transparência com cada cliente.</p>
+      <div class="hero-btns">
+        <a href="#" class="btn-navy" data-page="contato">Agendar Consulta</a>
+        <a href="#" class="btn-outline-white" data-page="areas">Nossas Áreas</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="photo-ph hero-photo">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21,15 16,10 5,21"/></svg>
+        <span>Foto Principal — 1200×700px</span>
+      </div>
+      <div class="hero-badge">
+        <div class="hero-badge-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <div>
+          <div class="hero-badge-num">12+</div>
+          <div class="hero-badge-label">Anos de Experiência</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  </div><!-- /hero-outer -->
+
+  <!-- STATS -->
+  <div class="stats-bar fade-up">
+    <div class="stat-item">
+      <div class="stat-num">500<sup>+</sup></div>
+      <div class="stat-label">Casos Resolvidos</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">98<sup>%</sup></div>
+      <div class="stat-label">Taxa de Satisfação</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">12<sup>+</sup></div>
+      <div class="stat-label">Anos de Atuação</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">6</div>
+      <div class="stat-label">Áreas Especializadas</div>
+    </div>
+  </div>
+
+  <!-- ÁREAS PREVIEW -->
+  <section class="section section-cream">
+    <div class="section-tag fade-up">Áreas de Atuação</div>
+    <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:0;">
+      <h2 class="heading fade-up fade-up-d1">Expertise jurídica <em>completa</em></h2>
+      <a href="#" class="btn-outline-navy fade-up fade-up-d2" data-page="areas">Ver todas as áreas</a>
+    </div>
+    <div class="areas-grid">
+      <div class="area-card fade-up" data-page="areas">
+        <div class="area-card-num">01</div>
+        <div class="area-card-title">Direito Trabalhista</div>
+        <p class="area-card-text">Defesa dos direitos do trabalhador e assessoria a empregadores em rescisões, reclamações e conformidade trabalhista.</p>
+        <div class="area-card-link">Saiba mais →</div>
+        <div class="area-card-bar"></div>
+      </div>
+      <div class="area-card fade-up fade-up-d1" data-page="areas">
+        <div class="area-card-num">02</div>
+        <div class="area-card-title">Direito Civil</div>
+        <p class="area-card-text">Contratos, indenizações, cobranças e relações jurídicas entre particulares com agilidade e precisão.</p>
+        <div class="area-card-link">Saiba mais →</div>
+        <div class="area-card-bar"></div>
+      </div>
+      <div class="area-card fade-up fade-up-d2" data-page="areas">
+        <div class="area-card-num">03</div>
+        <div class="area-card-title">Direito Empresarial</div>
+        <p class="area-card-text">Constituição de empresas, contratos comerciais, recuperação judicial e estratégia jurídica para negócios.</p>
+        <div class="area-card-link">Saiba mais →</div>
+        <div class="area-card-bar"></div>
+      </div>
+      <div class="area-card fade-up fade-up-d3" data-page="areas">
+        <div class="area-card-num">04</div>
+        <div class="area-card-title">Direito de Família</div>
+        <p class="area-card-text">Divórcio, guarda, alimentos, inventário e partilha. Atuação humanizada em momentos delicados.</p>
+        <div class="area-card-link">Saiba mais →</div>
+        <div class="area-card-bar"></div>
+      </div>
+      <div class="area-card fade-up fade-up-d4" data-page="areas">
+        <div class="area-card-num">05</div>
+        <div class="area-card-title">Direito do Consumidor</div>
+        <p class="area-card-text">Proteção contra abusos, cobranças indevidas, produtos defeituosos e práticas comerciais desleais.</p>
+        <div class="area-card-link">Saiba mais →</div>
+        <div class="area-card-bar"></div>
+      </div>
+      <div class="area-card fade-up fade-up-d4" data-page="areas">
+        <div class="area-card-num">06</div>
+        <div class="area-card-title">Planejamento Patrimonial</div>
+        <p class="area-card-text">Holdings familiares e sucessão planejada para preservar e transmitir seu patrimônio com segurança jurídica.</p>
+        <div class="area-card-link">Saiba mais →</div>
+        <div class="area-card-bar"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOBRE STRIP -->
+  <div class="sobre-strip-outer">
+  <div class="sobre-strip">
+    <div class="photo-ph sobre-strip-img">
+      <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21,15 16,10 5,21"/></svg>
+      <span>Foto do Escritório — 800×600px</span>
+    </div>
+    <div class="sobre-strip-content">
+      <div class="section-tag">O Escritório</div>
+      <h2 class="heading heading-white">Comprometimento <em>genuíno</em> com cada caso</h2>
+      <p>Fundado com o propósito de oferecer assessoria jurídica de alto nível, aliando excelência técnica ao atendimento humanizado que cada cliente merece.</p>
+      <p>Nossa equipe multidisciplinar atua com ética, transparência e dedicação, sendo reconhecida pela qualidade dos resultados obtidos.</p>
+      <ul class="sobre-list">
+        <li>Atendimento personalizado e transparente</li>
+        <li>Estratégia jurídica focada em resultados</li>
+        <li>Equipe qualificada e atualizada</li>
+        <li>Atuação em todo o território nacional</li>
+      </ul>
+      <a href="#" class="btn-gold" data-page="sobre">Conheça o Escritório</a>
+    </div>
+  </div>
+  </div><!-- /sobre-strip-outer -->
+
+  <!-- EQUIPE CAROUSEL -->
+  <section class="section section-white team-section">
+    <div style="display:flex; justify-content:space-between; align-items:flex-end;">
+      <div>
+        <div class="section-tag fade-up">Nossa Equipe</div>
+        <h2 class="heading fade-up fade-up-d1">Profissionais <em>dedicados</em> ao seu caso</h2>
+      </div>
+      <a href="#" class="btn-outline-navy fade-up fade-up-d2" data-page="equipe">Ver equipe completa</a>
+    </div>
+    <div class="carousel-wrap">
+      <div class="carousel-track-outer">
+        <div class="carousel-track" id="team-track">
+          <div class="team-card">
+            <div class="photo-ph team-card-photo">
+              <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+              <span>Foto — 400×533px</span>
+            </div>
+            <div class="team-card-body">
+              <div class="team-card-name">Filipe Carvalho</div>
+              <div class="team-card-role">Sócio Fundador</div>
+              <div class="team-card-oab">OAB/SP XXXXXX</div>
+              <div class="team-card-bio">Especialista em Direito Empresarial e Trabalhista com mais de 12 anos de atuação no mercado jurídico.</div>
+            </div>
+          </div>
+          <div class="team-card">
+            <div class="photo-ph team-card-photo">
+              <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+              <span>Foto — 400×533px</span>
+            </div>
+            <div class="team-card-body">
+              <div class="team-card-name">Ana Luiza Santos</div>
+              <div class="team-card-role">Advogada Sênior</div>
+              <div class="team-card-oab">OAB/SP XXXXXX</div>
+              <div class="team-card-bio">Especialista em Direito de Família e Sucessões, com vasta experiência em mediação e conciliação.</div>
+            </div>
+          </div>
+          <div class="team-card">
+            <div class="photo-ph team-card-photo">
+              <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+              <span>Foto — 400×533px</span>
+            </div>
+            <div class="team-card-body">
+              <div class="team-card-name">Carlos Mendes</div>
+              <div class="team-card-role">Advogado Associado</div>
+              <div class="team-card-oab">OAB/SP XXXXXX</div>
+              <div class="team-card-bio">Atuação focada em Direito Civil e Direito do Consumidor, com ênfase em defesa do consumidor.</div>
+            </div>
+          </div>
+          <div class="team-card">
+            <div class="photo-ph team-card-photo">
+              <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+              <span>Foto — 400×533px</span>
+            </div>
+            <div class="team-card-body">
+              <div class="team-card-name">Mariana Costa</div>
+              <div class="team-card-role">Advogada Associada</div>
+              <div class="team-card-oab">OAB/SP XXXXXX</div>
+              <div class="team-card-bio">Especializada em Planejamento Patrimonial e constituição de holdings familiares.</div>
+            </div>
+          </div>
+          <div class="team-card">
+            <div class="photo-ph team-card-photo">
+              <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+              <span>Foto — 400×533px</span>
+            </div>
+            <div class="team-card-body">
+              <div class="team-card-name">Rafael Oliveira</div>
+              <div class="team-card-role">Estagiário Jurídico</div>
+              <div class="team-card-oab">Acadêmico de Direito</div>
+              <div class="team-card-bio">Estudante de Direito com foco em pesquisa jurisprudencial e apoio em processos trabalhistas.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="carousel-controls">
+        <button class="carousel-btn" id="team-prev">←</button>
+        <button class="carousel-btn" id="team-next">→</button>
+        <div class="carousel-dots" id="team-dots"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEPOIMENTOS -->
+  <section class="section section-cream">
+    <div class="section-tag fade-up">Depoimentos</div>
+    <h2 class="heading fade-up fade-up-d1">O que dizem nossos <em>clientes</em></h2>
+    <div class="dep-grid">
+      <div class="dep-card fade-up">
+        <div class="dep-stars">★★★★★</div>
+        <div class="dep-quote">"Atendimento impecável do início ao fim. Me senti amparado em todo o processo e o resultado superou as expectativas."</div>
+        <div class="dep-author">
+          <div class="dep-avatar">RS</div>
+          <div><div class="dep-name">Ricardo S.</div><div class="dep-area">Direito Trabalhista</div></div>
+        </div>
+      </div>
+      <div class="dep-card fade-up fade-up-d1">
+        <div class="dep-stars">★★★★★</div>
+        <div class="dep-quote">"Profissionalismo exemplar. Resolveram uma situação complexa da minha empresa com total transparência."</div>
+        <div class="dep-author">
+          <div class="dep-avatar">AM</div>
+          <div><div class="dep-name">Ana M.</div><div class="dep-area">Direito Empresarial</div></div>
+        </div>
+      </div>
+      <div class="dep-card fade-up fade-up-d2">
+        <div class="dep-stars">★★★★★</div>
+        <div class="dep-quote">"Um escritório que realmente se importa. A orientação clara e humana fez toda a diferença no meu processo."</div>
+        <div class="dep-author">
+          <div class="dep-avatar">PF</div>
+          <div><div class="dep-name">Paulo F.</div><div class="dep-area">Direito de Família</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <div class="cta-strip fade-up">
+    <div>
+      <h2 class="heading heading-white">Precisa de assessoria jurídica?</h2>
+      <p>Entre em contato e agende sua consulta. Analisamos seu caso com atenção e transparência.</p>
+    </div>
+    <div class="cta-strip-btns">
+      <a href="#" class="btn-gold" data-page="contato">Agendar Consulta</a>
+      <a href="https://wa.me/5511999999999" class="btn-outline-white">WhatsApp</a>
+    </div>
+  </div>
+
+  <!-- NOTÍCIAS HOME -->
+  <section class="section section-cream">
+    <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:0;">
+      <div>
+        <div class="section-tag fade-up">Artigos & Publicações</div>
+        <h2 class="heading fade-up fade-up-d1">Fique informado sobre o <em>direito</em></h2>
+      </div>
+      <a href="#" class="btn-outline-navy fade-up fade-up-d2" data-page="artigos">Ver publicações</a>
+    </div>
+    <div class="news-grid">
+      <div class="news-card fade-up">
+        <div class="photo-ph news-card-img">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21,15 16,10 5,21"/></svg>
+          <span>Imagem — 600×375px</span>
+        </div>
+        <div class="news-card-body">
+          <div class="news-tag">Direito Trabalhista</div>
+          <div class="news-card-title">Reforma Trabalhista: o que mudou e como isso impacta você</div>
+          <div class="news-card-date">15 de março de 2025</div>
+          <p class="news-card-text">Entenda as principais mudanças na legislação e seus efeitos para trabalhadores e empregadores.</p>
+        </div>
+      </div>
+      <div class="news-card fade-up fade-up-d1">
+        <div class="photo-ph news-card-img">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21,15 16,10 5,21"/></svg>
+          <span>Imagem — 600×375px</span>
+        </div>
+        <div class="news-card-body">
+          <div class="news-tag">Direito Empresarial</div>
+          <div class="news-card-title">Holding familiar: quando vale a pena constituir?</div>
+          <div class="news-card-date">28 de fevereiro de 2025</div>
+          <p class="news-card-text">Análise das vantagens e desvantagens da constituição de holdings para proteção patrimonial.</p>
+        </div>
+      </div>
+      <div class="news-card fade-up fade-up-d2">
+        <div class="photo-ph news-card-img">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21,15 16,10 5,21"/></svg>
+          <span>Imagem — 600×375px</span>
+        </div>
+        <div class="news-card-body">
+          <div class="news-tag">Direito do Consumidor</div>
+          <div class="news-card-title">Direitos do consumidor no comércio eletrônico</div>
+          <div class="news-card-date">10 de fevereiro de 2025</div>
+          <p class="news-card-text">Como o Código de Defesa do Consumidor se aplica às compras online e quais seus direitos fundamentais.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ══════════════════════════════
+     PAGE: ÁREAS
+══════════════════════════════ -->
+<div class="page" id="page-areas">
+  <div class="page-hero">
+    <div class="page-hero-breadcrumb">Início <span>/ Áreas de Atuação</span></div>
+    <h1>Áreas de <em>Atuação</em></h1>
+    <p class="page-hero-sub">Atuamos com excelência nas principais áreas do direito, com soluções personalizadas para cada cliente.</p>
+  </div>
+  <section class="section-sm section-cream">
+    <div class="areas-page-list">
+      <div class="area-list-item">
+        <div class="area-list-num">01</div>
+        <div class="area-list-body">
+          <div class="area-list-title">Direito Trabalhista</div>
+          <p class="area-list-text">Atuamos na defesa dos direitos do trabalhador e na assessoria a empregadores em questões de rescisão contratual, reclamações trabalhistas, home office, acordo individual, PLR, e conformidade com a CLT. Representamos clientes perante a Justiça do Trabalho em todas as instâncias.</p>
+          <div class="area-list-tags">
+            <span class="area-tag">Rescisão Contratual</span><span class="area-tag">Reclamação Trabalhista</span><span class="area-tag">Home Office</span><span class="area-tag">FGTS</span><span class="area-tag">Assédio Moral</span><span class="area-tag">Estabilidade</span>
+          </div>
+        </div>
+        <div class="area-list-icon">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M12 3v18M3 12h18M3 6l9-3 9 3M3 18l9 3 9-3"/></svg>
+        </div>
+      </div>
+      <div class="area-list-item">
+        <div class="area-list-num">02</div>
+        <div class="area-list-body">
+          <div class="area-list-title">Direito Civil</div>
+          <p class="area-list-text">Contratos, responsabilidade civil, cobranças, indenizações por danos morais e materiais, posse e propriedade. Atuamos em todas as relações jurídicas entre particulares, priorizando soluções extrajudiciais antes do processo.</p>
+          <div class="area-list-tags">
+            <span class="area-tag">Contratos</span><span class="area-tag">Indenizações</span><span class="area-tag">Dano Moral</span><span class="area-tag">Cobranças</span><span class="area-tag">Imóveis</span>
+          </div>
+        </div>
+        <div class="area-list-icon">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+        </div>
+      </div>
+      <div class="area-list-item">
+        <div class="area-list-num">03</div>
+        <div class="area-list-body">
+          <div class="area-list-title">Direito Empresarial</div>
+          <p class="area-list-text">Assessoria completa para empresas: abertura, contratos societários, dissolução, fusões e aquisições, recuperação judicial e extrajudicial. Desenvolvemos estratégias jurídicas preventivas para minimizar riscos e maximizar a segurança do negócio.</p>
+          <div class="area-list-tags">
+            <span class="area-tag">Constituição de Empresas</span><span class="area-tag">Contratos Comerciais</span><span class="area-tag">Recuperação Judicial</span><span class="area-tag">M&A</span>
+          </div>
+        </div>
+        <div class="area-list-icon">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M3 21h18M9 21V7l3-4 3 4v14M9 12h6"/></svg>
+        </div>
+      </div>
+      <div class="area-list-item">
+        <div class="area-list-num">04</div>
+        <div class="area-list-body">
+          <div class="area-list-title">Direito de Família</div>
+          <p class="area-list-text">Divórcio consensual e litigioso, guarda de filhos, regulamentação de visitas, pensão alimentícia, adoção, inventário e partilha de bens. Priorizamos a via consensual e a mediação para preservar relações e reduzir desgaste emocional.</p>
+          <div class="area-list-tags">
+            <span class="area-tag">Divórcio</span><span class="area-tag">Guarda</span><span class="area-tag">Alimentos</span><span class="area-tag">Inventário</span><span class="area-tag">Adoção</span>
+          </div>
+        </div>
+        <div class="area-list-icon">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+        </div>
+      </div>
+      <div class="area-list-item">
+        <div class="area-list-num">05</div>
+        <div class="area-list-body">
+          <div class="area-list-title">Direito do Consumidor</div>
+          <p class="area-list-text">Proteção efetiva contra práticas abusivas, cobranças indevidas, negativação irregular, produtos defeituosos e descumprimento contratual por fornecedores. Atuamos em Procon, juizados especiais e ações coletivas.</p>
+          <div class="area-list-tags">
+            <span class="area-tag">Cobranças Indevidas</span><span class="area-tag">Negativação</span><span class="area-tag">Produto Defeituoso</span><span class="area-tag">Procon</span>
+          </div>
+        </div>
+        <div class="area-list-icon">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+      </div>
+      <div class="area-list-item">
+        <div class="area-list-num">06</div>
+        <div class="area-list-body">
+          <div class="area-list-title">Planejamento Patrimonial</div>
+          <p class="area-list-text">Estruturação de holdings familiares, planejamento sucessório, trust, doação com reserva de usufruto e testamentos. Desenvolvemos a melhor estratégia para proteger e transmitir seu patrimônio com economia fiscal e segurança jurídica.</p>
+          <div class="area-list-tags">
+            <span class="area-tag">Holding Familiar</span><span class="area-tag">Testamento</span><span class="area-tag">Doação</span><span class="area-tag">Usufruto</span><span class="area-tag">Sucessão</span>
+          </div>
+        </div>
+        <div class="area-list-icon">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div class="cta-strip">
+    <div>
+      <h2 class="heading heading-white">Sua situação não apareceu aqui?</h2>
+      <p>Entre em contato. Analisamos seu caso e indicamos o melhor caminho jurídico.</p>
+    </div>
+    <div class="cta-strip-btns">
+      <a href="#" class="btn-gold" data-page="contato">Falar com Advogado</a>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════
+     PAGE: SOBRE
+══════════════════════════════ -->
+<div class="page" id="page-sobre">
+  <div class="page-hero">
+    <div class="page-hero-breadcrumb">Início <span>/ O Escritório</span></div>
+    <h1>O <em>Escritório</em></h1>
+    <p class="page-hero-sub">Conheça nossa história, valores e o compromisso que nos define.</p>
+  </div>
+
+  <section class="section section-white">
+    <div class="sobre-layout">
+      <div>
+        <div class="photo-ph sobre-main-photo">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21,15 16,10 5,21"/></svg>
+          <span>Foto Principal — 700×875px</span>
+        </div>
+        <div class="sobre-photos-row">
+          <div class="photo-ph sobre-photo-sm">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21,15 16,10 5,21"/></svg>
+            <span>Foto — 350×350px</span>
+          </div>
+          <div class="photo-ph sobre-photo-sm">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21,15 16,10 5,21"/></svg>
+            <span>Foto — 350×350px</span>
+          </div>
+        </div>
+      </div>
+      <div class="sobre-content">
+        <div class="section-tag">Quem Somos</div>
+        <h2 class="heading">Tradição jurídica com <em>visão moderna</em></h2>
+        <p>O escritório Filipe Carvalho Advocacia nasceu da convicção de que cada cliente merece atenção individualizada e estratégia jurídica de alto nível — independentemente da complexidade do caso.</p>
+        <p>Com sede em São Paulo, atuamos em todo o território nacional, combinando profundo conhecimento técnico com a agilidade e comunicação que o cliente moderno exige.</p>
+        <div class="sobre-highlight">
+          <p>"Nosso compromisso é com o resultado, mas também com a jornada. Acreditamos que a confiança entre advogado e cliente é a base de toda solução jurídica eficaz."</p>
+        </div>
+        <p>Ao longo de mais de 12 anos, construímos um portfólio sólido de casos resolvidos nas mais diversas áreas do direito, com índice de satisfação acima de 98% entre nossos clientes.</p>
+        <div class="sobre-values">
+          <div class="value-card">
+            <div class="value-icon">⚖</div>
+            <div class="value-title">Ética</div>
+            <div class="value-text">Atuação pautada pelo Código de Ética da OAB e pelos mais elevados padrões profissionais.</div>
+          </div>
+          <div class="value-card">
+            <div class="value-icon">🎯</div>
+            <div class="value-title">Foco em Resultado</div>
+            <div class="value-text">Estratégia jurídica orientada para alcançar os melhores resultados possíveis no seu caso.</div>
+          </div>
+          <div class="value-card">
+            <div class="value-icon">💬</div>
+            <div class="value-title">Transparência</div>
+            <div class="value-text">Comunicação clara sobre andamento, riscos e expectativas em todas as fases do processo.</div>
+          </div>
+          <div class="value-card">
+            <div class="value-icon">🤝</div>
+            <div class="value-title">Confiança</div>
+            <div class="value-text">Relacionamento duradouro baseado no compromisso genuíno com os interesses de cada cliente.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="cert-strip">
+    <div class="cert-item">
+      <div class="cert-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      </div>
+      <div><div class="cert-title">OAB/SP XXXXXX</div><div class="cert-sub">Ordem dos Advogados do Brasil</div></div>
+    </div>
+    <div class="cert-item">
+      <div class="cert-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 10v6M2 10l10-5 10 5-10 5-10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+      </div>
+      <div><div class="cert-title">Pós-Graduação em Direito Empresarial</div><div class="cert-sub">PUC-SP</div></div>
+    </div>
+    <div class="cert-item">
+      <div class="cert-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>
+      </div>
+      <div><div class="cert-title">IASP — Instituto dos Advogados</div><div class="cert-sub">Membro Efetivo</div></div>
+    </div>
+    <div class="cert-item">
+      <div class="cert-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+      </div>
+      <div><div class="cert-title">+12 Anos de Atuação</div><div class="cert-sub">Desde 2012 no mercado jurídico</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════
+     PAGE: EQUIPE
+══════════════════════════════ -->
+<div class="page" id="page-equipe">
+  <div class="page-hero">
+    <div class="page-hero-breadcrumb">Início / O Escritório <span>/ Nossa Equipe</span></div>
+    <h1>Nossa <em>Equipe</em></h1>
+    <p class="page-hero-sub">Profissionais comprometidos com a excelência e dedicados ao sucesso de cada cliente.</p>
+  </div>
+  <section class="section section-cream">
+    <div class="equipe-grid">
+      <div class="equipe-card">
+        <div class="photo-ph equipe-card-photo">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+          <span>Foto — 400×533px</span>
+        </div>
+        <div class="equipe-card-body">
+          <div class="equipe-card-name">Filipe Carvalho</div>
+          <div class="equipe-card-role">Sócio Fundador</div>
+          <p class="equipe-card-bio">Especialista em Direito Empresarial e Trabalhista com mais de 12 anos de atuação. Membro do IASP e professor convidado em cursos de pós-graduação jurídica.</p>
+          <div class="equipe-card-specs">
+            <div class="equipe-spec"><strong>OAB/SP</strong> XXXXXX</div>
+            <div class="equipe-spec"><strong>Especialização</strong> Direito Empresarial — PUC-SP</div>
+            <div class="equipe-spec"><strong>Idiomas</strong> Português, Inglês</div>
+          </div>
+        </div>
+      </div>
+      <div class="equipe-card">
+        <div class="photo-ph equipe-card-photo">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+          <span>Foto — 400×533px</span>
+        </div>
+        <div class="equipe-card-body">
+          <div class="equipe-card-name">Ana Luiza Santos</div>
+          <div class="equipe-card-role">Advogada Sênior</div>
+          <p class="equipe-card-bio">Especialista em Direito de Família e Sucessões, com vasta experiência em mediação e conciliação. Membro da Comissão de Família da OAB/SP.</p>
+          <div class="equipe-card-specs">
+            <div class="equipe-spec"><strong>OAB/SP</strong> XXXXXX</div>
+            <div class="equipe-spec"><strong>Especialização</strong> Direito de Família — USP</div>
+            <div class="equipe-spec"><strong>Idiomas</strong> Português, Espanhol</div>
+          </div>
+        </div>
+      </div>
+      <div class="equipe-card">
+        <div class="photo-ph equipe-card-photo">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+          <span>Foto — 400×533px</span>
+        </div>
+        <div class="equipe-card-body">
+          <div class="equipe-card-name">Carlos Mendes</div>
+          <div class="equipe-card-role">Advogado Associado</div>
+          <p class="equipe-card-bio">Atuação focada em Direito Civil e Direito do Consumidor. Experiência em ações coletivas e demandas contra operadoras de saúde e financeiras.</p>
+          <div class="equipe-card-specs">
+            <div class="equipe-spec"><strong>OAB/SP</strong> XXXXXX</div>
+            <div class="equipe-spec"><strong>Especialização</strong> Direito do Consumidor — FGV</div>
+            <div class="equipe-spec"><strong>Idiomas</strong> Português, Inglês</div>
+          </div>
+        </div>
+      </div>
+      <div class="equipe-card">
+        <div class="photo-ph equipe-card-photo">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+          <span>Foto — 400×533px</span>
+        </div>
+        <div class="equipe-card-body">
+          <div class="equipe-card-name">Mariana Costa</div>
+          <div class="equipe-card-role">Advogada Associada</div>
+          <p class="equipe-card-bio">Especializada em Planejamento Patrimonial e Direito Tributário. Atuação em estruturação de holdings e planejamento sucessório para famílias empresárias.</p>
+          <div class="equipe-card-specs">
+            <div class="equipe-spec"><strong>OAB/SP</strong> XXXXXX</div>
+            <div class="equipe-spec"><strong>Especialização</strong> Direito Tributário — IBET</div>
+            <div class="equipe-spec"><strong>Idiomas</strong> Português, Inglês, Francês</div>
+          </div>
+        </div>
+      </div>
+      <div class="equipe-card">
+        <div class="photo-ph equipe-card-photo">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+          <span>Foto — 400×533px</span>
+        </div>
+        <div class="equipe-card-body">
+          <div class="equipe-card-name">Rafael Oliveira</div>
+          <div class="equipe-card-role">Estagiário Jurídico</div>
+          <p class="equipe-card-bio">Acadêmico de Direito na USP, com foco em pesquisa jurisprudencial e apoio em processos trabalhistas e cíveis. Monitor de Direito Civil.</p>
+          <div class="equipe-card-specs">
+            <div class="equipe-spec"><strong>Graduação</strong> Direito — USP (em andamento)</div>
+            <div class="equipe-spec"><strong>Idiomas</strong> Português, Inglês</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ══════════════════════════════
+     PAGE: ARTIGOS
+══════════════════════════════ -->
+<div class="page" id="page-artigos">
+  <div class="page-hero">
+    <div class="page-hero-breadcrumb">Início <span>/ Artigos & Publicações</span></div>
+    <h1>Artigos & <em>Publicações</em></h1>
+    <p class="page-hero-sub">Conteúdo jurídico de qualidade para manter você informado sobre seus direitos.</p>
+  </div>
+  <section class="section-sm section-cream">
+    <div class="artigos-featured">
+      <div class="artigo-featured-card">
+        <div class="photo-ph artigo-f-img" style="aspect-ratio:16/9">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21,15 16,10 5,21"/></svg>
+          <span>Imagem Destaque — 800×450px</span>
+        </div>
+        <div class="artigo-f-body">
+          <div class="artigo-f-tag">Direito Trabalhista</div>
+          <div class="artigo-f-title">Reforma Trabalhista: o que mudou e como isso impacta você em 2025</div>
+          <div class="artigo-f-date">15 de março de 2025 · Por Filipe Carvalho</div>
+          <p class="artigo-f-text">Entenda as principais alterações trazidas pela legislação trabalhista recente e seus efeitos concretos para trabalhadores e empregadores no cotidiano das relações de trabalho.</p>
+        </div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:2px;">
+        <div class="artigo-featured-card" style="display:flex; overflow:hidden;">
+          <div class="photo-ph" style="width:160px; flex-shrink:0;">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21,15 16,10 5,21"/></svg>
+          </div>
+          <div class="artigo-f-body" style="padding:24px;">
+            <div class="artigo-f-tag">Direito Empresarial</div>
+            <div class="artigo-f-title" style="font-size:17px;">Holding familiar: quando vale a pena constituir?</div>
+            <div class="artigo-f-date">28 de fevereiro de 2025</div>
+          </div>
+        </div>
+        <div class="artigo-featured-card" style="display:flex; overflow:hidden;">
+          <div class="photo-ph" style="width:160px; flex-shrink:0;">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21,15 16,10 5,21"/></svg>
+          </div>
+          <div class="artigo-f-body" style="padding:24px;">
+            <div class="artigo-f-tag">Consumidor</div>
+            <div class="artigo-f-title" style="font-size:17px;">Direitos do consumidor no e-commerce</div>
+            <div class="artigo-f-date">10 de fevereiro de 2025</div>
+          </div>
+        </div>
+        <div class="artigo-featured-card" style="display:flex; overflow:hidden;">
+          <div class="photo-ph" style="width:160px; flex-shrink:0;">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21,15 16,10 5,21"/></svg>
+          </div>
+          <div class="artigo-f-body" style="padding:24px;">
+            <div class="artigo-f-tag">Família</div>
+            <div class="artigo-f-title" style="font-size:17px;">Guarda compartilhada: como funciona na prática</div>
+            <div class="artigo-f-date">5 de janeiro de 2025</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div style="margin-top:2px;" class="artigos-list-grid">
+      <div class="artigo-list-card">
+        <div class="photo-ph artigo-list-img"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21,15 16,10 5,21"/></svg><span>600×375px</span></div>
+        <div class="artigo-list-body">
+          <div class="artigo-list-tag">Direito Civil</div>
+          <div class="artigo-list-title">Contrato de locação: cláusulas que você precisa conhecer</div>
+          <div class="artigo-list-date">20 de dezembro de 2024</div>
+          <p class="artigo-list-text">As principais cláusulas que todo inquilino e locador deve compreender antes de assinar.</p>
+        </div>
+      </div>
+      <div class="artigo-list-card">
+        <div class="photo-ph artigo-list-img"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21,15 16,10 5,21"/></svg><span>600×375px</span></div>
+        <div class="artigo-list-body">
+          <div class="artigo-list-tag">Trabalhista</div>
+          <div class="artigo-list-title">Rescisão indireta: quando o trabalhador pode solicitar</div>
+          <div class="artigo-list-date">8 de dezembro de 2024</div>
+          <p class="artigo-list-text">Entenda em quais situações o funcionário tem direito à rescisão indireta e seus efeitos.</p>
+        </div>
+      </div>
+      <div class="artigo-list-card">
+        <div class="photo-ph artigo-list-img"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21,15 16,10 5,21"/></svg><span>600×375px</span></div>
+        <div class="artigo-list-body">
+          <div class="artigo-list-tag">Patrimonial</div>
+          <div class="artigo-list-title">Como o planejamento sucessório pode economizar impostos</div>
+          <div class="artigo-list-date">22 de novembro de 2024</div>
+          <p class="artigo-list-text">Estratégias legais para reduzir a carga tributária na transmissão do patrimônio familiar.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ══════════════════════════════
+     PAGE: CONTATO
+══════════════════════════════ -->
+<div class="page" id="page-contato">
+  <div class="page-hero">
+    <div class="page-hero-breadcrumb">Início <span>/ Contato</span></div>
+    <h1>Entre em <em>Contato</em></h1>
+    <p class="page-hero-sub">Estamos prontos para ouvir sua situação e indicar o melhor caminho jurídico.</p>
+  </div>
+  <section class="section section-cream">
+    <div class="contato-layout">
+      <div class="contato-info">
+        <h3>Informações de Contato</h3>
+        <p>Atendemos de segunda a sexta, das 9h às 18h. Para urgências, entre em contato pelo WhatsApp.</p>
+        <ul class="contact-list">
+          <li>
+            <div class="contact-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2A19.79 19.79 0 0112.19 19a19.5 19.5 0 01-6-6A19.79 19.79 0 013.06 6.19 2 2 0 015.04 4h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L9.24 11.6A16 16 0 0015.5 17.86l1-1a2 2 0 012.11-.45c.9.34 1.84.58 2.81.7A2 2 0 0122 16.92z"/></svg></div>
+            <div><div class="contact-label">Telefone & WhatsApp</div><div class="contact-value">(11) 9XXXX-XXXX</div></div>
+          </li>
+          <li>
+            <div class="contact-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+            <div><div class="contact-label">E-mail</div><div class="contact-value"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="5c3f3332283d28331c3d382a333f3d3f353d3a3530352c393f3d2e2a3d303433723f3331723e2e">[email&#160;protected]</a></div></div>
+          </li>
+          <li>
+            <div class="contact-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+            <div><div class="contact-label">Endereço</div><div class="contact-value">Rua XXXX, XXX — Cj. XXX<br>Bairro — São Paulo / SP<br>CEP: XXXXX-XXX</div></div>
+          </li>
+          <li>
+            <div class="contact-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+            <div><div class="contact-label">Horário de Atendimento</div><div class="contact-value">Segunda a Sexta: 9h – 18h</div></div>
+          </li>
+        </ul>
+        <div class="photo-ph contact-map">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span>Mapa — Google Maps</span>
+        </div>
+      </div>
+      <div class="form-card">
+        <h3>Envie sua Mensagem</h3>
+        <p class="sub">Preencha o formulário e entraremos em contato em até 24 horas.</p>
+        <div class="form-row">
+          <div class="form-group"><label>Nome completo</label><input type="text" placeholder="Seu nome"></div>
+          <div class="form-group"><label>Telefone</label><input type="tel" placeholder="(11) 9XXXX-XXXX"></div>
+        </div>
+        <div class="form-group"><label>E-mail</label><input type="email" placeholder="seu@email.com"></div>
+        <div class="form-group">
+          <label>Área de Interesse</label>
+          <select><option value="" disabled selected>Selecione a área</option><option>Direito Trabalhista</option><option>Direito Civil</option><option>Direito Empresarial</option><option>Direito de Família</option><option>Direito do Consumidor</option><option>Planejamento Patrimonial</option><option>Outro</option></select>
+        </div>
+        <div class="form-group"><label>Como soube de nós?</label><select><option value="" disabled selected>Selecione</option><option>Google</option><option>Indicação</option><option>Redes Sociais</option><option>Outro</option></select></div>
+        <div class="form-group"><label>Descreva sua situação</label><textarea placeholder="Conte brevemente sobre seu caso..."></textarea></div>
+        <button class="form-submit">Enviar Mensagem →</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-main">
+    <div>
+      <div class="footer-brand-logo">Filipe Carvalho <span>Advocacia</span></div>
+      <p class="footer-desc">Assessoria jurídica especializada, com ética, transparência e foco no resultado. Atendemos em todo o território nacional.</p>
+      <div class="footer-social">
+        <a href="#" class="social-btn">in</a>
+        <a href="#" class="social-btn">ig</a>
+        <a href="#" class="social-btn">fb</a>
+        <a href="#" class="social-btn">yt</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>O Escritório</h4>
+      <ul>
+        <li><a href="#" data-page="sobre">Quem Somos</a></li>
+        <li><a href="#" data-page="equipe">Nossa Equipe</a></li>
+        <li><a href="#" data-page="artigos">Publicações</a></li>
+        <li><a href="#" data-page="contato">Contato</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Áreas de Atuação</h4>
+      <ul>
+        <li><a href="#" data-page="areas">Direito Trabalhista</a></li>
+        <li><a href="#" data-page="areas">Direito Civil</a></li>
+        <li><a href="#" data-page="areas">Direito Empresarial</a></li>
+        <li><a href="#" data-page="areas">Direito de Família</a></li>
+        <li><a href="#" data-page="areas">Consumidor</a></li>
+        <li><a href="#" data-page="areas">Planejamento Patrimonial</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contato</h4>
+      <ul>
+        <li><a href="#">(11) 9XXXX-XXXX</a></li>
+        <li><a href="#">WhatsApp</a></li>
+        <li><a href="#"><span class="__cf_email__" data-cfemail="066569687267726946676270696567656f67606f6a6f766365677470676a6e692865696b286474">[email&#160;protected]</span></a></li>
+        <li><a href="#">São Paulo — SP</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2025 Filipe Carvalho Advocacia. Todos os direitos reservados.</div>
+    <div class="footer-oab-badge">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      OAB/SP XXXXXX · Inscrito na Ordem dos Advogados do Brasil
+    </div>
+  </div>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+// ── ROUTER ──────────────────────────────────────────────
+const pages = {
+  home: document.getElementById('page-home'),
+  areas: document.getElementById('page-areas'),
+  sobre: document.getElementById('page-sobre'),
+  equipe: document.getElementById('page-equipe'),
+  artigos: document.getElementById('page-artigos'),
+  contato: document.getElementById('page-contato'),
+};
+const navItems = document.querySelectorAll('#nav-menu > li');
+
+function goTo(pageId) {
+  if (!pages[pageId]) return;
+  Object.values(pages).forEach(p => p.classList.remove('active'));
+  pages[pageId].classList.add('active');
+  navItems.forEach(li => {
+    li.classList.remove('active');
+    const a = li.querySelector('a');
+    if (a && a.dataset.page === pageId) li.classList.add('active');
+  });
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  triggerAnimations();
+}
+
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-page]');
+  if (el) { e.preventDefault(); goTo(el.dataset.page); }
+});
+
+// ── CAROUSEL ────────────────────────────────────────────
+const track = document.getElementById('team-track');
+const dotsWrap = document.getElementById('team-dots');
+let idx = 0;
+const visible = 4;
+const cards = track.querySelectorAll('.team-card');
+const total = cards.length;
+const maxIdx = total - visible;
+
+// build dots
+for (let i = 0; i <= maxIdx; i++) {
+  const d = document.createElement('button');
+  d.className = 'carousel-dot' + (i === 0 ? ' active' : '');
+  d.addEventListener('click', () => slideTo(i));
+  dotsWrap.appendChild(d);
+}
+
+function slideTo(n) {
+  idx = Math.max(0, Math.min(n, maxIdx));
+  const w = track.parentElement.offsetWidth;
+  const cardW = (w - (visible - 1) * 24) / visible;
+  track.style.transform = `translateX(-${idx * (cardW + 24)}px)`;
+  document.querySelectorAll('.carousel-dot').forEach((d, i) => d.classList.toggle('active', i === idx));
+}
+
+document.getElementById('team-prev').addEventListener('click', () => slideTo(idx - 1));
+document.getElementById('team-next').addEventListener('click', () => slideTo(idx + 1));
+window.addEventListener('resize', () => slideTo(idx));
+
+// ── SCROLL ANIMATIONS ───────────────────────────────────
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+}, { threshold: 0.06, rootMargin: '0px 0px -20px 0px' });
+
+function triggerAnimations() {
+  requestAnimationFrame(() => {
+    document.querySelectorAll('.page.active .fade-up').forEach(el => {
+      el.classList.remove('visible');
+      obs.observe(el);
+    });
+    setTimeout(() => {
+      document.querySelectorAll('.fade-up').forEach(el => el.classList.add('visible'));
+    }, 400);
+  });
+}
+
+triggerAnimations();
+</script>
+</body>
+</html>
